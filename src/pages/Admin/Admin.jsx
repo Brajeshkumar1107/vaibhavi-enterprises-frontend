@@ -40,8 +40,12 @@ function Admin() {
         date: `${day}-${month}-${year}`,
       };
 
+      const API_BASE_URL =
+        import.meta.env.VITE_API_BASE_URL ||
+        "https://vaibhavi-enterprises-backend.onrender.com";
+
       const response = await fetch(
-        "http://127.0.0.1:8000/authorization/generate",
+        `${API_BASE_URL}/authorization/generate`,
         {
           method: "POST",
           headers: {
